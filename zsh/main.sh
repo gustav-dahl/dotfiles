@@ -133,6 +133,7 @@ if which pyenv-virtualenv-init > /dev/null; then eval "$(pyenv virtualenv-init -
 ############################################
 ## PATH 
 ############################################
+path=("$HOME/.local/bin" $path)
 path+=('/Applications/IntelliJ IDEA.app/Contents/MacOS')
 path+=("$HOME/.local/share/mise/shims")
 export PATH
@@ -143,8 +144,10 @@ export PATH
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-eval "$(/Users/gdahl/.local/bin/mise activate zsh)"
+command -v mise >/dev/null && eval "$(mise activate zsh)"
 
-export DOCKER_HOST=unix:///Users/gdahl/.colima/default/docker.sock
+export DOCKER_HOST=unix://$HOME/.colima/default/docker.sock
 
 eval "$(fzf --zsh)"
+
+source "$HOME/dotfiles/zsh/alias.sh"
